@@ -683,6 +683,7 @@ let query = "";
 const searchInput = document.getElementById("project-search");
 const clearSearchBtn = document.getElementById("clear-search");
 
+
 // Задание 03–04. Поиск по title, description и technologies
 function searchProjects(list, text = "") {
     const q = text.trim().toLowerCase();
