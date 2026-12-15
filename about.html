@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Обо мне — Growing Landing">
+    <title>Обо мне — Growing Landing</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/about.js" defer></script>
+</head>
+<body class="about-page">
+<header class="header" id="top">
+    <div class="container header-inner">
+        <a class="brand about-brand" href="index.html">Growing <span>Landing</span></a>
+        <input class="nav-toggle" type="checkbox" id="nav-toggle">
+        <label class="burger" for="nav-toggle" aria-label="Открыть или закрыть меню"><span></span><span></span><span></span></label>
+        <nav class="nav" aria-label="Основная навигация">
+            <a href="index.html">Главная</a>
+            <a href="index.html#projects">Проекты</a>
+            <a href="about.html" class="is-active" aria-current="page">Обо мне</a>
+            <a href="index.html#contact">Контакты</a>
+        </nav>
+        <a class="header-cta about-cta" href="index.html#contact">Связаться</a>
+    </div>
+</header>
+
+<main class="container about7">
+    <p class="crumbs"><a href="index.html">Главная</a> / Обо мне</p>
+    <h1 class="about7-title">Обо мне</h1>
+    <p class="about7-lead">Привет! Я начинающий веб-разработчик. Здесь вы можете узнать больше обо мне, моих проектах и навыках.</p>
+
+    <div class="about7-grid">
+
+        <!-- Карточка профиля -->
+        <section class="b7 b7-profile" aria-label="Профиль">
+            <img src="images/avatar.jpg" alt="Фото разработчика" width="645" height="708">
+            <h2 id="dev-name"></h2>
+            <p class="b7-role">Веб-разработчик</p>
+            <p class="b7-muted">Создаю современные веб-проекты и учусь новому каждый день.</p>
+        </section>
+
+        <!-- Задание 1 -->
+        <section class="b7 b7-level" aria-labelledby="t1">
+            <h2 id="t1">📊 Статус разработчика</h2>
+            <dl class="b7-rows">
+                <dt>Количество проектов:</dt><dd id="v-projects"></dd>
+                <dt>Опыт (месяцев):</dt><dd id="v-experience"></dd>
+                <dt>Ваш возраст:</dt><dd id="v-age"></dd>
+            </dl>
+            <div class="level-box">
+                <span>Ваш уровень:</span>
+                <strong id="level-name"></strong>
+            </div>
+            <p class="level-adult" id="level-adult"></p>
+            <p class="msg msg-ok" id="junior-yes"></p>
+            <p class="msg msg-warn" id="junior-no"></p>
+            <p class="msg msg-err" id="level-error"></p>
+        </section>
+
+        <!-- Задание 2 -->
+        <section class="b7 b7-access" aria-labelledby="t2">
+            <h2 id="t2">👤 Доступ и стоимость</h2>
+            <dl class="b7-rows">
+                <dt>Ваш статус:</dt><dd id="v-role"></dd>
+                <dt>Вы зарегистрированы:</dt><dd id="v-registered"></dd>
+                <dt>Ваш возраст:</dt><dd id="v-age2"></dd>
+                <dt>Базовая стоимость:</dt><dd id="v-price"></dd>
+            </dl>
+            <p class="msg msg-ok" id="access-ok"></p>
+            <p class="msg msg-denied" id="access-denied"></p>
+            <p class="access-note" id="access-note"></p>
+            <dl class="b7-rows b7-money">
+                <dt>Скидка:</dt><dd id="d-percent"></dd>
+                <dt>Сумма скидки:</dt><dd id="d-amount"></dd>
+                <dt class="final">Итоговая стоимость:</dt><dd class="final" id="d-final"></dd>
+            </dl>
+            <p class="msg msg-err" id="price-error"></p>
+        </section>
+
+        <!-- Задание 3 -->
+        <section class="b7 b7-category" aria-labelledby="t3">
+            <h2 id="t3">🗂️ Категория проекта</h2>
+            <label for="projectType">Выберите категорию:</label>
+            <select id="projectType">
+                <option value="web" selected>Веб-сайт</option>
+                <option value="mobile">Мобильное приложение</option>
+                <option value="game">Игра</option>
+                <option value="design">UX/UI дизайн</option>
+                <option value="other">Другое</option>
+            </select>
+            <div class="cat-card">
+                <strong id="cat-name"></strong>
+                <p id="cat-desc"></p>
+                <p class="cat-example">Пример: <span id="cat-example"></span></p>
+            </div>
+        </section>
+
+        <!-- Задание 4 -->
+        <section class="b7 b7-summary" aria-labelledby="t4">
+            <h2 id="t4">⭐ Итоговая карточка разработчика</h2>
+            <div class="summary-body">
+                <img src="images/avatar.jpg" alt="Фото разработчика" width="645" height="708">
+                <dl class="b7-rows summary-rows">
+                    <dt>Имя:</dt><dd id="s-name"></dd>
+                    <dt>Возраст:</dt><dd id="s-age"></dd>
+                    <dt>Количество проектов:</dt><dd id="s-projects"></dd>
+                    <dt>Опыт:</dt><dd id="s-experience"></dd>
+                    <dt>Уровень:</dt><dd id="s-level"></dd>
+                    <dt>Статус Junior:</dt><dd id="s-junior"></dd>
+                    <dt>Категория проекта:</dt><dd id="s-category"></dd>
+                    <dt>Описание:</dt><dd id="s-desc"></dd>
+                    <dt>Пример проекта:</dt><dd id="s-example"></dd>
+                    <dt>Доступ к проектам:</dt><dd id="s-access"></dd>
+                    <dt>Базовая стоимость:</dt><dd id="s-base"></dd>
+                    <dt>Скидка:</dt><dd id="s-discount"></dd>
+                    <dt>Итоговая стоимость:</dt><dd id="s-final" class="final"></dd>
+                    <dt>Статус проекта:</dt><dd id="s-status" class="status"></dd>
+                </dl>
+            </div>
+        </section>
+
+    </div>
+
+    <a class="back-button" href="index.html">← На главную</a>
+</main>
+</body>
+</html>
