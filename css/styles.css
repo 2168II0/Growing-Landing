@@ -578,116 +578,6 @@ button {
     font-size: 1.3rem
 }
 
-.projects-grid {
-    display: grid;
-    grid-template-columns:repeat(2, minmax(0, 1fr));
-    gap: 1.2rem
-}
-
-.project-card {
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    overflow: hidden
-}
-
-.project-art {
-    height: 16rem;
-    display: grid;
-    place-items: center;
-    position: relative;
-    overflow: hidden
-}
-
-.project-lilac .project-art {
-    background: #e8dfff
-}
-
-.project-mint .project-art {
-    background: #dcf5ed
-}
-
-.art-big {
-    position: absolute;
-    right: 1.2rem;
-    bottom: -2rem;
-    font-size: 10rem;
-    font-weight: 800;
-    color: #ffffff70;
-    letter-spacing: -.1em
-}
-
-.art-window {
-    display: flex;
-    flex-direction: column;
-    gap: .7rem;
-    width: 56%;
-    height: 75%;
-    padding: 1.5rem;
-    border-radius: .9rem;
-    background: white;
-    box-shadow: 0 1rem 3rem #57468b22;
-    transform: rotate(-7deg)
-}
-
-.art-window i {
-    display: block;
-    height: .7rem;
-    width: 60%;
-    border-radius: 1rem;
-    background: #c8bbff
-}
-
-.art-window i:nth-child(2) {
-    width: 85%;
-    background: #e6e1f8
-}
-
-.art-window i:nth-child(3) {
-    width: 45%;
-    background: #e6e1f8
-}
-
-.art-window b {
-    display: block;
-    height: 2.5rem;
-    border-radius: .5rem;
-    background: #f0edfb
-}
-
-.art-window b:last-child {
-    width: 65%
-}
-
-.project-mint .art-window {
-    transform: rotate(7deg)
-}
-
-.project-mint .art-window i {
-    background: #9fe5d1
-}
-
-.project-meta {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 1.5rem
-}
-
-.project-meta h3 {
-    margin: 0 0 .35rem
-}
-
-.project-meta p {
-    margin: 0;
-    color: var(--muted);
-    font-size: .85rem
-}
-
-.project-meta > span {
-    color: var(--accent);
-    font-size: 1.6rem
-}
-
 .stats-grid {
     display: grid;
     grid-template-columns:repeat(3, 1fr);
@@ -900,10 +790,6 @@ button {
         gap: 2rem
     }
 
-    .projects-grid {
-        grid-template-columns:1fr
-    }
-
     .footer-inner {
         flex-wrap: wrap;
         padding-block: 1.5rem
@@ -1001,60 +887,6 @@ button {
     font-weight: 500
 }
 
-.portfolio-controls {
-    display: flex;
-    align-items: end;
-    justify-content: space-between;
-    gap: 1rem;
-    flex-wrap: wrap;
-    margin-bottom: 1.5rem
-}
-
-.portfolio-filters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .55rem
-}
-
-.filter-button {
-    border: 1px solid var(--border);
-    background: #fff;
-    color: var(--muted);
-    border-radius: 10rem;
-    padding: .7rem 1rem;
-    font-weight: 700
-}
-
-.filter-button.is-selected {
-    background: var(--accent);
-    color: white;
-    border-color: var(--accent)
-}
-
-.search-field {
-    display: flex;
-    flex-direction: column;
-    gap: .35rem;
-    color: var(--muted);
-    font-size: .75rem;
-    font-weight: 700
-}
-
-.search-field input {
-    width: min(100%, 19rem);
-    min-width: 15rem;
-    border: 1px solid var(--border);
-    border-radius: .7rem;
-    padding: .85rem 1rem;
-    background: #fafaff
-}
-
-.projects-count {
-    color: var(--muted);
-    font-size: .85rem;
-    margin-top: 1.25rem
-}
-
 .faq-question {
     display: flex;
     align-items: center;
@@ -1067,7 +899,8 @@ button {
     background: transparent;
     color: var(--ink);
     font-size: 1.06rem;
-    font-weight: 800
+    font-weight: 800;
+    cursor: pointer
 }
 
 .faq-question span {
@@ -1085,6 +918,15 @@ button {
 
 .faq-answer {
     color: var(--muted)
+}
+
+.faq-answer {
+    display: none
+}
+
+.faq-item.active .faq-answer {
+    display: block;
+    padding-top: .6rem
 }
 
 .review-card {
@@ -1207,27 +1049,12 @@ button {
     color: var(--muted)
 }
 
-.field-error {
-    display: block;
-    min-height: .15rem;
-    color: #ffaaaa;
-    font-size: .78rem
-}
-
-.contact-form input:focus-visible, .contact-form textarea:focus-visible, .greeting-input input:focus-visible, .search-field input:focus-visible {
+.contact-form input:focus-visible, .contact-form textarea:focus-visible, .contact-form select:focus-visible, .greeting-input input:focus-visible, .search-block input:focus-visible {
     outline: 2px solid #b6a3ff;
     outline-offset: 2px
 }
 
 @media (max-width: 48rem) {
-    .portfolio-controls {
-        align-items: stretch
-    }
-
-    .search-field input {
-        width: 100%
-    }
-
     .greeting-card {
         grid-template-columns:1fr
     }
@@ -1244,15 +1071,6 @@ button {
 @media (max-width: 34rem) {
     .greeting-card {
         padding: 1.4rem
-    }
-
-    .portfolio-filters {
-        gap: .35rem
-    }
-
-    .filter-button {
-        font-size: .78rem;
-        padding: .6rem .75rem
     }
 
     .review-card blockquote {
@@ -1391,21 +1209,7 @@ button {
     color: var(--accent)
 }
 
-/* ===== Лабораторная №11: FAQ, тема, слайдер ===== */
-.faq-answer {
-    display: none;
-}
-
-.faq-item.active .faq-answer {
-    display: block;
-    padding-top: .6rem;
-}
-
-.faq-question {
-    cursor: pointer;
-}
-
-/* ===== Тёмная тема (body.dark) ===== */
+/* ===== Лабораторная №11: тёмная тема ===== */
 body.dark {
     --ink: #e8e8f2;
     --muted: #a7a9bd;
@@ -1426,7 +1230,7 @@ body.dark .learning-panel,
 body.dark .service-card,
 body.dark .greeting-card,
 body.dark .greeting-input input,
-body.dark .search-field input,
+body.dark .search-block input,
 body.dark .theme-toggle {
     background: #1e1e33;
     color: var(--ink);
@@ -1445,13 +1249,16 @@ body.dark .theme-toggle {
     color: #ffd479;
 }
 
-/* ===== Лабораторная №12: портфолио ===== */
-.hidden {
-    display: none !important
+body.dark .tech-tag {
+    background: #2e2a55;
+    color: #d9d0ff;
 }
 
-/* ИЗМЕНЕНО: align-items: stretch вместо end (из старого блока .portfolio-controls выше),
-   иначе поиск и фильтры прижимаются вправо */
+/* ===== Лабораторная №12: портфолио ===== */
+.hidden {
+    display: none !important;
+}
+
 .portfolio-controls {
     display: flex;
     flex-direction: column;
@@ -1466,7 +1273,7 @@ body.dark .theme-toggle {
     display: flex;
     flex-wrap: wrap;
     gap: .8rem;
-    align-items: flex-end
+    align-items: flex-end;
 }
 
 .portfolio-selects label {
@@ -1474,7 +1281,7 @@ body.dark .theme-toggle {
     flex-direction: column;
     gap: .4rem;
     font-size: 1.3rem;
-    color: var(--muted, #6b6b80)
+    color: var(--muted, #6b6b80);
 }
 
 .portfolio-selects select {
@@ -1483,7 +1290,7 @@ body.dark .theme-toggle {
     border-radius: .8rem;
     background: var(--white, #fff);
     color: var(--ink, #172033);
-    font: inherit
+    font: inherit;
 }
 
 .category {
@@ -1493,72 +1300,73 @@ body.dark .theme-toggle {
     background: var(--white, #fff);
     color: var(--ink, #172033);
     font: inherit;
-    cursor: pointer
+    cursor: pointer;
 }
 
 .category.active {
     background: var(--accent);
     border-color: var(--accent);
-    color: #fff
+    color: #fff;
 }
 
 .results-count {
     margin: 0 0 1.4rem;
     font-size: 1.4rem;
-    color: var(--muted, #6b6b80)
+    color: var(--muted, #6b6b80);
 }
 
 .portfolio-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.6rem
+    gap: 1.6rem;
 }
 
 .portfolio-card {
+    position: relative;
     display: flex;
     flex-direction: column;
     min-width: 0;
     overflow: hidden;
     border: 1px solid var(--border, #d9d4ef);
     border-radius: var(--radius, 1.2rem);
-    background: var(--white, #fff)
+    background: var(--white, #fff);
 }
 
 .portfolio-card img {
     display: block;
     width: 100%;
     height: 16rem;
-    object-fit: cover
+    object-fit: cover;
 }
 
 .portfolio-card__body {
     display: flex;
     flex-direction: column;
     gap: .6rem;
-    padding: 1.4rem
+    padding: 1.4rem;
 }
 
 .portfolio-card__title {
     margin: 0;
-    font-size: 1.8rem
+    font-size: 1.8rem;
 }
 
 .portfolio-card__desc {
     margin: 0;
     font-size: 1.4rem;
-    color: var(--muted, #6b6b80)
+    color: var(--muted, #6b6b80);
 }
 
 .portfolio-card__meta {
     display: flex;
     justify-content: space-between;
-    font-size: 1.3rem
+    font-size: 1.3rem;
 }
 
 .portfolio-card__tags {
     display: flex;
     flex-wrap: wrap;
-    gap: .5rem
+    gap: .5rem;
 }
 
 .tech-tag {
@@ -1566,40 +1374,35 @@ body.dark .theme-toggle {
     border-radius: 999px;
     background: #e8dfff;
     color: #3d2c7a;
-    font-size: 1.2rem
+    font-size: 1.2rem;
 }
 
 .empty-state {
     padding: 3rem 1rem;
     text-align: center;
     border: 1px dashed var(--border, #d9d4ef);
-    border-radius: var(--radius, 1.2rem)
+    border-radius: var(--radius, 1.2rem);
 }
 
 .portfolio-more {
     display: flex;
     justify-content: center;
-    margin-top: 2rem
+    margin-top: 2rem;
 }
 
 @media (max-width: 60rem) {
     .portfolio-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr))
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
 @media (max-width: 34rem) {
     .portfolio-grid {
-        grid-template-columns: 1fr
+        grid-template-columns: 1fr;
     }
 }
 
-body.dark .tech-tag {
-    background: #2e2a55;
-    color: #d9d0ff
-}
-
-/* ===== ДОБАВЛЕНО: Лабораторная №13. Поиск, форма, валидация ===== */
+/* ===== Лабораторная №13: поиск, форма, валидация ===== */
 .search-block {
     display: flex;
     flex-wrap: wrap;
@@ -1628,12 +1431,6 @@ body.dark .tech-tag {
     flex: 0 0 auto;
 }
 
-body.dark .search-block input {
-    background: #242438;
-    color: #e8e8f2;
-}
-
-/* Форма обратной связи на тёмном фоне контактной секции */
 .contact-form {
     display: flex;
     flex-direction: column;
@@ -1717,18 +1514,10 @@ body.dark .search-block input {
     color: #b9b7ce;
 }
 
-.contact-form .form-status {
-    min-height: 1.6rem;
-    margin: 0;
-    font-size: .95rem;
-    color: #c7b7ff;
-}
-
 .contact-form .button {
     margin-top: .5rem;
 }
 
-/* Кнопка «Заказать» в карточках услуг */
 .order-btn {
     margin-top: 1rem;
     padding: .6rem 1.2rem;
@@ -1749,4 +1538,89 @@ body.dark .search-block input {
     .search-block input {
         flex-basis: 100%;
     }
+}
+
+/* ===== Лабораторная №14: состояния, избранное, спиннер ===== */
+.portfolio-card {
+    position: relative;
+}
+
+.favorite-btn {
+    position: absolute;
+    top: .8rem;
+    right: .8rem;
+    z-index: 1;
+    width: 3.6rem;
+    height: 3.6rem;
+    border: 0;
+    border-radius: 50%;
+    background: #fff;
+    color: #e0457b;
+    font-size: 1.8rem;
+    line-height: 1;
+    box-shadow: 0 .3rem 1rem #0002;
+    cursor: pointer;
+}
+
+.favorite-filter {
+    padding: .7rem 1.4rem;
+    border: 1px solid var(--border, #d9d4ef);
+    border-radius: 999px;
+    background: var(--white, #fff);
+    color: var(--ink, #172033);
+    font: inherit;
+    cursor: pointer;
+}
+
+.favorite-filter.active {
+    background: #e0457b;
+    border-color: #e0457b;
+    color: #fff;
+}
+
+.form-status {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    min-height: 1.6rem;
+    margin: 0;
+    font-size: .95rem;
+    color: #c7b7ff;
+}
+
+.form-status.loading {
+    color: #c7b7ff;
+}
+
+.form-status.success {
+    color: #7ee2b8;
+}
+
+.form-status.error {
+    color: #ffaaaa;
+}
+
+.spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 3px solid #c7d2fe;
+    border-top-color: #7c3aed;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+#send-btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+[hidden] {
+    display: none !important;
 }
