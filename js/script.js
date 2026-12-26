@@ -495,6 +495,9 @@ prevReviewBtn.addEventListener("click", prevSlide);
 nextReviewBtn.addEventListener("click", nextSlide);
 renderSlide();
 
+
+
+
 // Задания 09–10 (лаб. 14). Автопрокрутка отзывов каждые 5 секунд
 const reviewsSlider = document.querySelector(".reviews-slider");
 let intervalId = null;
